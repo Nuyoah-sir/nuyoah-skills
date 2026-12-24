@@ -33,16 +33,20 @@ vibe-evals 系列技能开跑前要读的两份材料里，《Coding Agent 人�
 ## 更新流程（上游文档改版时）
 
 ```powershell
+# 0) 先把现有权威版归档（保留旧版快照，避免新版覆盖后无对照）
+Move-Item ".\references\Coding Agent 人评表格作业标准 V2.1.md" `
+  ".\references\archive\Coding Agent 人评表格作业标准 V2.1（归档-$(Get-Date -Format yyyyMMdd)）.md"
+
 # 1) 覆盖原始文档
 Copy-Item -LiteralPath "<新的 Coding Agent 人评标准.docx>" -Destination ".\references\Coding Agent 人评标准 V 2.1.docx" -Force
 
 # 2) 重跑转换（Windows 用 py 启动器；依赖 python-docx）
 py .\references\tools\docx_to_markdown.py ".\references\Coding Agent 人评标准 V 2.1.docx" `
-  --out ".\references\Coding Agent 人评标准 V2.1.md" `
+  --out ".\references\Coding Agent 人评表格作业标准 V2.1.md" `
   --assets-dir ".\references\assets\人评标准V2.1" `
   --assets-url "assets/人评标准V2.1"
 
-# 3) 自检：所有正文与表格文字都能在 Markdown 里找到，图片 10 张齐全
+# 3) 自检：所有正文与表格文字都能在 Markdown 里找到，图片 11 张齐全
 ```
 
 自检口径：docx 里每个段落与表格单元格（去掉空白与 Markdown 语法后）都必须能在 Markdown 中找到；图片引用数与 `word/media/` 中的真实图片数一致。
