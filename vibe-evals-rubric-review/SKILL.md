@@ -16,13 +16,13 @@ description: Use when reviewing Vibe Evals multi-turn task-package rubrics again
 
 | 材料 | ① 仓库内副本（相对本 `SKILL.md` 所在目录） | ② 技能目录（拷贝安装后） | ③ 用户侧 |
 | --- | --- | --- | --- |
-| multi-turn-eval 技能 | `../multi-turn-eval/SKILL.md` | `~/.claude/skills/multi-turn-eval/SKILL.md`、`~/.agents/skills/multi-turn-eval/SKILL.md` | 题包随附材料或用户指定路径 |
-| 《Coding Agent 人评标准 V 2.1》全文 | `../references/Coding Agent 人评标准 V2.1.md`（原始文档 `../references/Coding Agent 人评标准 V 2.1.docx`） | `~/.claude/skills/references/Coding Agent 人评标准 V2.1.md`、`~/.agents/skills/references/...` | 题包随附材料或用户指定路径 |
+| multi-turn-eval 技能 | `../multi-turn-eval/SKILL.md` | 停用（不跨目录查找） | 题包随附材料或用户指定路径 |
+| 《Coding Agent 人评表格作业标准 V2.1》全文（2026-10-22 更新版） | `../references/Coding Agent 人评表格作业标准 V2.1.md`（当前权威；旧版 `../references/archive/Coding Agent 人评标准 V2.1（0917 旧版）.md` 与原始文档 `../references/Coding Agent 人评标准 V 2.1.docx` 仅作对照） | 停用（不跨目录查找） | 题包随附材料或用户指定路径 |
 
-Windows 下 `~` 即 `%USERPROFILE%`（如 `%USERPROFILE%\.claude\skills\...`）；按 ①②③ 依次查找，**命中即用，不必找齐三处**（找不到某个路径属正常，继续下一处，不要因此中断）。
+本副本只读同级目录，② 列停用，不到 `~/.claude/skills`、`~/.agents/skills` 等其他技能目录查找；按 ① → ③ 依次查找，**命中即用**（找不到某个路径属正常，继续下一处，不要因此中断）。
 
 1. **阅读多轮评测技能（multi-turn-eval）**：通读其 `SKILL.md`。目的：明白该技能的输入（题目 spec 文件 / 模型输出目录 / 输出目录 / 模型对话目录，会话记录可选）、输出（反馈报告.md、Rubric.json、Rubric打分结果\Rubric_X打分结果.json、solution\solve_X.sh、tests\test.sh）与目的（多轮后端评测流水线：解析 spec → 生成 solve 脚本 + 黑盒 test.sh → Docker 逐模型评测 → 聚合评分），与本技能的人评路线（rubric-review → scoring → vibe-form）相区分；
-2. **阅读人评标准**：《Coding Agent 人评标准 V 2.1》**完整文档**（优先读仓库内 Markdown 全文版 `references/Coding Agent 人评标准 V2.1.md`；需要原始排版与平台截图时读同名 `.docx`），重点读「二、打分流程指南」「三、多模型Rank（3.2 排序判断原则 / 3.3 排序理由怎么写 / 3.4 洞察怎么写）」「四、Pointwise 多维度评分」「五、Rubric」「六、Vibe Tags 与备注」。判分口径、Rank、洞察与备注的要求以此为准。
+2. **阅读人评标准**：《Coding Agent 人评表格作业标准 V2.1》（2026-10-22 更新版）**完整文档**（读仓库内 Markdown 全文版 `../references/Coding Agent 人评表格作业标准 V2.1.md`；0917 旧版 `../references/archive/Coding Agent 人评标准 V2.1（0917 旧版）.md` 与 `.docx` 仅作对照，不作打分依据），重点读「0. 评测目的与流程」「3. Rubrics 与维度打分（3.1 Rubrics 说明 / 3.2 维度介绍 / 3.3 Rubrics 打分与维度分数 / 3.4 Pros / Cons 汇总 / 3.5 总体印象评分）」「4. GSB 排序与洞察（4.1 排序原则 / 4.2 排序理由 / 4.3 评测洞察）」「7. 自检清单」。判分口径、Rank、洞察与备注的要求以此为准。
 
 **材料取不到时的处理（不得静默跳过）**：先把「已查找过的路径清单」报给用户，然后二选一——(a) 由用户提供材料路径；(b) 用户明确同意后，以「前置缺失」记录在案继续：在最终交付的理解md / 报告开头写明缺哪一项、缺失已影响到哪些判定口径（如 Rank 排序原则、洞察写法、Pointwise 维度分档），并在交付说明里再次标注。**找不到就问，不猜、不跳过、不编造标准原文。**
 
@@ -54,7 +54,7 @@ Windows 下 `~` 即 `%USERPROFILE%`（如 `%USERPROFILE%\.claude\skills\...`）�
 2. **打分依据必须 file:line 或实测结果**——任何 0/1 判定必须引用具体文件行号或实测输出，不允许“看起来像是实现了”；
 3. **机器不擅自裁定判分口径**——遇到需人拍板的判分问题，产出“待裁定项”（附证据+建议口径）供人工裁定，不自行定论；
 4. **兜底 0 分规则**：无输出产物 / 几乎未实现 prompt 重要实现 → 该模型总体 0 分（写进报告，不逐条打分）；
-5. **0/1 二值、每条 1 分、无权重**（Must have / Nice to have 仅作元数据，不参与加权）；
+5. **0/1 二值、不给部分分**；Rubric 得分按条数计（每条 1 分）；`weight`（0.5 / 1，缺省 1）只用于 G1/G2/S1 维度分公式，Baseline 条目不计入维度权重、判 0 按条扣维度分（1022 版 §3.3）；
 6. **“未经纠正时”语义** = 以模型当轮自主产出为准（未经评测方纠正即正确才得分）；
 7. **不碰原文件**：新 rubric 写新文件；原 rubrics 与金标准产物永不修改，仅本技能自产文件（rubrics1..N.json、对每条rubric的理解.md）可写；
 8. **Python 环境**：Windows 下 `python` 不可用时用 `py` 启动器（`py -c "..."`），绝不因此中断；
@@ -106,7 +106,7 @@ Windows 下 `~` 即 `%USERPROFILE%`（如 `%USERPROFILE%\.claude\skills\...`）�
 - 对照 prompt 关键要求逐条查缺——显式要求没考、隐含行为没考、端到端可玩性没考；
 - 对照模型产物查口径问题（如“17 步场景在有限世界下不可执行”、几何不可达妥协）：criterion 描述的场景在模型产物中实际不可达成时，该条判分口径存疑，列入待裁定项；
 - 每处缺口写明：缺哪条 prompt 要求、相邻 rubric 条目能否覆盖、建议补充位置。
-- **维度覆盖检查（2026-09-22 起，MANDATORY）**：按《Coding Agent 人评标准 V2.1》§五"每个 dimension 对应 criterion 至少 5 条"，逐维度统计条数并写进"不足"节；不足 5 条的维度要写明后果（按 §五 公式算维度分时会被拉平、失去区分度）与建议增补点。先例：PS-redo-0920 的视觉审美仅 2 条（R1-06、R1-20），四家按公式一律 4.0；出题方补到 6 条后，图例压地名、引线压站环、金环无说明、站符过大这四类发掘结果落成正式条目，该维度随即分化成 3.0 / 3.0 / 2.0 / 2.0。
+- **维度覆盖检查（2026-09-22 起，MANDATORY）**：按《Coding Agent 人评表格作业标准 V2.1》1022 版 §3.1"每个适用维度至少对应 5 条判定点"，逐维度统计条数（Baseline 条目不计入）并写进"不足"节，同时记下各维度的 weight 分布；不足 5 条的维度要写明后果（按 §3.3 公式算维度分时会被拉平、失去区分度）与建议增补点。先例：PS-redo-0920 的视觉审美仅 2 条（R1-06、R1-20），四家按公式一律 4.0；出题方补到 6 条后，图例压地名、引线压站环、金环无说明、站符过大这四类发掘结果落成正式条目，该维度随即分化成 3.0 / 3.0 / 2.0 / 2.0。
 
 ### 2.3 冗余 ≠ 废话
 

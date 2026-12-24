@@ -39,7 +39,7 @@
 </head>
 <body>
 <h1>{题目名} — Rubric 打分热力图（{批次标识} 批次）</h1>
-<div class="meta">评测日期：{日期} ｜ Rubric 共 {总条数} 条（rubrics1.json {x} 条 + rubrics2.json {y} 条）｜ 每条 1 分、0/1 二值、<b>无权重</b> ｜ 总体分 = 得分 / {总条数} ｜ {核查状态}</div>
+<div class="meta">评测日期：{日期} ｜ Rubric 共 {总条数} 条（rubrics1.json {x} 条 + rubrics2.json {y} 条）｜ 每条 1 分、0/1 二值 ｜ 总体分 = 得分 / {总条数}（按条数计） ｜ {核查状态}</div>
 <div class="cards">
   <!-- 每模型一张 card：name=模型名、score={得分} / {总条数} = {比例}、sub=扣分条目列表 + “总体印象 {印象分}”（把印象分写进 sub，便于与 Rank 卡对上） -->
   <div class="card"><div class="name">模型 A</div><div class="score" style="color:#5fe08a;">{得分A} / {总条数} = {比例A}</div><div class="sub">扣分：{条目列表，如 R1-08（动画期丢键）}　｜　总体印象 {印象分A}</div></div>
@@ -66,7 +66,7 @@
     <tr><td colspan="2">合计</td><td class="ok">{得分A} / {总条数} = {比例A}</td><td class="ok">{得分B} / {总条数} = {比例B}</td></tr>
   </tfoot>
 </table>
-<div class="legend"><span class="ok">1</span> = 满足（得分）　<span class="bad">0</span> = 不满足（扣分）　｜　每条 1 分，Must have / Nice to have 不参与加权（无权重，按用户建议）</div>
+<div class="legend"><span class="ok">1</span> = 满足（得分）　<span class="bad">0</span> = 不满足（扣分）　｜　每条 1 分；总体分按条数计（weight 0.5 / 1 只进 G1/G2/S1 维度分公式）</div>
 <div class="note"><b>判分口径（{核查状态} {日期}）：</b><br>{逐条说明，如 ① … ② … ③ …}<br>{兜底规则：没有实现 prompt 重要实现（含无输出产物）即总体打 0 分——如本批不适用则注明}</div>
 </body>
 </html>
